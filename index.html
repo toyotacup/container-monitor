@@ -84,6 +84,26 @@ table.delay-table th.delay-sortable{padding:0}
 .delay-sort-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .delay-sort-arrow{font-size:10px;line-height:1;color:var(--red);min-width:11px;display:inline-block}
 th.delay-sortable[aria-sort="ascending"],th.delay-sortable[aria-sort="descending"]{color:var(--navy)}
+table.delay-table th.delay-ticket-head{padding:0}
+.delay-ticket-filter-btn{display:flex;align-items:center;gap:5px;width:100%;padding:10px 12px;background:none;border:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;text-align:left;white-space:nowrap}
+.delay-ticket-filter-btn:hover{color:var(--navy)}
+.delay-ticket-filter-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.delay-ticket-filter-btn .carrier-arrow{font-size:11px;transition:transform .18s ease}
+.delay-ticket-filter-btn[aria-expanded="true"] .carrier-arrow{transform:rotate(180deg)}
+@media (prefers-reduced-motion: reduce){.delay-ticket-filter-btn .carrier-arrow{transition:none}}
+.delay-ticket-filter-btn.filtered{color:var(--red)}
+.delay-sup-menu{position:fixed;z-index:60;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(15,31,46,.18);padding:6px;min-width:160px;display:grid;gap:2px}
+.delay-sup-menu[hidden]{display:none}
+.delay-sup-opt{border:none;background:transparent;color:var(--text);text-align:left;padding:9px 12px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%}
+.delay-sup-opt:hover{background:var(--surface2)}
+.delay-sup-opt.active{background:var(--accent-bg);color:var(--accent)}
+.delay-sup-opt.active::after{content:"✓";font-weight:800}
+.delay-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.delay-filter-chip{display:inline-flex;align-items:center;gap:8px;background:var(--red-bg);color:var(--red);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;font-size:13px;font-weight:700}
+.delay-filter-chip[hidden]{display:none}
+.delay-filter-clear{border:1px solid var(--line);background:var(--surface);color:var(--navy);padding:3px 10px;border-radius:999px;font-weight:700;font-size:12.5px;cursor:pointer;font-family:inherit}
+.delay-filter-clear:hover{background:var(--surface2)}
+.delay-filter-clear:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 table.delay-table td.bl-cell,table.delay-table td.box-cell{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;white-space:nowrap}
 table.delay-table tbody tr{cursor:pointer}
 table.delay-table tbody tr:hover td{background:var(--surface2)}
@@ -253,9 +273,9 @@ footer{max-width:1080px;margin:0 auto;padding:0 18px 36px;color:var(--muted);fon
 
 <div class="delay-panel-wrap" id="delayPanelWrap" hidden>
 <section class="delay-panel" aria-labelledby="delayPanelTitle">
-<div class="delay-panel-head"><h2 id="delayPanelTitle"><span data-i18n="delayedTitle">延误集装箱</span> <span class="delay-panel-count" id="delayPanelCount"></span></h2><button type="button" class="delay-close" id="delayClose"><span data-i18n="delayedClose">关闭</span></button></div>
+<div class="delay-panel-head"><h2 id="delayPanelTitle"><span data-i18n="delayedTitle">延误集装箱</span> <span class="delay-panel-count" id="delayPanelCount"></span></h2><div class="delay-head-actions"><span class="delay-filter-chip" id="delayFilterChip" hidden><span id="delayFilterLabel"></span><button type="button" class="delay-filter-clear" id="delayFilterClear"><span data-i18n="delayedClear">清除筛选</span></button></span><button type="button" class="delay-close" id="delayClose"><span data-i18n="delayedClose">关闭</span></button></div></div>
 <div class="table-wrap"><table class="delay-table">
-<thead><tr><th class="delay-sortable" data-sort-key="ticket" aria-sort="none"><button type="button" class="delay-sort-btn"><span data-i18n="delayedTicket">票号</span><span class="delay-sort-arrow" aria-hidden="true"></span></button></th><th class="delay-sortable" data-sort-key="bl" aria-sort="none"><button type="button" class="delay-sort-btn"><span data-i18n="delayedBL">提单号</span><span class="delay-sort-arrow" aria-hidden="true"></span></button></th><th class="delay-sortable" data-sort-key="box" aria-sort="none"><button type="button" class="delay-sort-btn"><span data-i18n="boxNo">箱号</span><span class="delay-sort-arrow" aria-hidden="true"></span></button></th><th class="delay-sortable" data-sort-key="po" aria-sort="none"><button type="button" class="delay-sort-btn"><span data-i18n="poNo">订单号</span><span class="delay-sort-arrow" aria-hidden="true"></span></button></th><th class="delay-sortable" data-sort-key="carrier" aria-sort="none"><button type="button" class="delay-sort-btn"><span data-i18n="carrier">海运公司</span><span class="delay-sort-arrow" aria-hidden="true"></span></button></th><th class="delay-sortable" data-sort-key="deadline" aria-sort="none"><button type="button" class="delay-sort-btn"><span data-i18n="arrivalDeadline">到港期限日</span><span class="delay-sort-arrow" aria-hidden="true"></span></button></th><th class="delay-sortable" data-sort-key="eta" aria-sort="none"><button type="button" class="delay-sort-btn"><span data-i18n="delayedEta">预计到港日</span><span class="delay-sort-arrow" aria-hidden="true"></span></button></th><th class="delay-sortable" data-sort-key="delay" aria-sort="ascending"><button type="button" class="delay-sort-btn"><span data-i18n="delayedDaysCol">延误天数</span><span class="delay-sort-arrow" aria-hidden="true">▲</span></button></th></tr></thead>
+<thead><tr><th class="delay-ticket-head"><button type="button" class="delay-ticket-filter-btn" id="delayTicketFilterBtn" aria-haspopup="listbox" aria-expanded="false"><span data-i18n="delayedTicket">票号</span><span class="carrier-arrow" aria-hidden="true">▾</span></button><div class="delay-sup-menu" id="delaySupplierMenu" role="listbox" hidden></div></th><th class="delay-sortable" data-sort-key="bl" aria-sort="none"><button type="button" class="delay-sort-btn"><span data-i18n="delayedBL">提单号</span><span class="delay-sort-arrow" aria-hidden="true"></span></button></th><th class="delay-sortable" data-sort-key="box" aria-sort="none"><button type="button" class="delay-sort-btn"><span data-i18n="boxNo">箱号</span><span class="delay-sort-arrow" aria-hidden="true"></span></button></th><th class="delay-sortable" data-sort-key="po" aria-sort="none"><button type="button" class="delay-sort-btn"><span data-i18n="poNo">订单号</span><span class="delay-sort-arrow" aria-hidden="true"></span></button></th><th class="delay-sortable" data-sort-key="carrier" aria-sort="none"><button type="button" class="delay-sort-btn"><span data-i18n="carrier">海运公司</span><span class="delay-sort-arrow" aria-hidden="true"></span></button></th><th class="delay-sortable" data-sort-key="deadline" aria-sort="none"><button type="button" class="delay-sort-btn"><span data-i18n="arrivalDeadline">到港期限日</span><span class="delay-sort-arrow" aria-hidden="true"></span></button></th><th class="delay-sortable" data-sort-key="eta" aria-sort="none"><button type="button" class="delay-sort-btn"><span data-i18n="delayedEta">预计到港日</span><span class="delay-sort-arrow" aria-hidden="true"></span></button></th><th class="delay-sortable" data-sort-key="delay" aria-sort="ascending"><button type="button" class="delay-sort-btn"><span data-i18n="delayedDaysCol">延误天数</span><span class="delay-sort-arrow" aria-hidden="true">▲</span></button></th></tr></thead>
 <tbody id="delayTbody"></tbody>
 </table></div>
 <div class="delay-empty" id="delayEmpty" hidden data-i18n="delayedEmpty">目前没有延误中的集装箱</div>
@@ -760,10 +780,10 @@ document.querySelectorAll('[data-mov2]').forEach(function(b){
 <script>
 (function(){
   var EXTRA={
-    zh:{delayedBtn:"延误",delayedTitle:"延误集装箱",delayedClose:"关闭",delayedTicket:"票号",delayedBL:"提单号",delayedEta:"预计到港日",delayedDaysCol:"延误天数",delayedEmpty:"目前没有延误中的集装箱"},
-    ja:{delayedBtn:"遅延",delayedTitle:"遅延コンテナ",delayedClose:"閉じる",delayedTicket:"案件番号",delayedBL:"B/L番号",delayedEta:"入港予定日",delayedDaysCol:"遅延日数",delayedEmpty:"現在、遅延中のコンテナはありません"},
-    ko:{delayedBtn:"지연",delayedTitle:"지연 컨테이너",delayedClose:"닫기",delayedTicket:"구분",delayedBL:"B/L 번호",delayedEta:"입항 예정일",delayedDaysCol:"지연 일수",delayedEmpty:"현재 지연 중인 컨테이너가 없습니다"},
-    en:{delayedBtn:"Delayed",delayedTitle:"Delayed Containers",delayedClose:"Close",delayedTicket:"Ticket",delayedBL:"B/L No.",delayedEta:"Est. Arrival",delayedDaysCol:"Delay Days",delayedEmpty:"No containers are currently delayed"}
+    zh:{delayedBtn:"延误",delayedTitle:"延误集装箱",delayedClose:"关闭",delayedTicket:"票号",delayedBL:"提单号",delayedEta:"预计到港日",delayedDaysCol:"延误天数",delayedEmpty:"目前没有延误中的集装箱",delayedOnly:"仅 {s}",delayedClear:"清除筛选",delayedAll:"全部",delayedSupplierPick:"选择供应商"},
+    ja:{delayedBtn:"遅延",delayedTitle:"遅延コンテナ",delayedClose:"閉じる",delayedTicket:"案件番号",delayedBL:"B/L番号",delayedEta:"入港予定日",delayedDaysCol:"遅延日数",delayedEmpty:"現在、遅延中のコンテナはありません",delayedOnly:"{s}のみ",delayedClear:"フィルター解除",delayedAll:"全て",delayedSupplierPick:"サプライヤーを選択"},
+    ko:{delayedBtn:"지연",delayedTitle:"지연 컨테이너",delayedClose:"닫기",delayedTicket:"구분",delayedBL:"B/L 번호",delayedEta:"입항 예정일",delayedDaysCol:"지연 일수",delayedEmpty:"현재 지연 중인 컨테이너가 없습니다",delayedOnly:"{s}만",delayedClear:"필터 해제",delayedAll:"전체",delayedSupplierPick:"공급업체 선택"},
+    en:{delayedBtn:"Delayed",delayedTitle:"Delayed Containers",delayedClose:"Close",delayedTicket:"Ticket",delayedBL:"B/L No.",delayedEta:"Est. Arrival",delayedDaysCol:"Delay Days",delayedEmpty:"No containers are currently delayed",delayedOnly:"{s} only",delayedClear:"Clear filter",delayedAll:"All",delayedSupplierPick:"Select supplier"}
   };
   Object.keys(EXTRA).forEach(function(l){
     if(typeof I18N!=="undefined" && I18N[l]){ Object.keys(EXTRA[l]).forEach(function(k){ I18N[l][k]=EXTRA[l][k]; }); }
@@ -778,6 +798,68 @@ document.querySelectorAll('[data-mov2]').forEach(function(b){
   if(!delayBtn||!panelWrap||!tbody) return;
   var sortKey='delay';
   var sortDir=1;
+  var supplierFilter=null;
+  var filterChip=document.getElementById('delayFilterChip');
+  var filterLabel=document.getElementById('delayFilterLabel');
+  var filterClear=document.getElementById('delayFilterClear');
+  if(filterClear) filterClear.addEventListener('click',function(){ supplierFilter=null; renderDelayedPanel(); });
+  var ticketFilterBtn=document.getElementById('delayTicketFilterBtn');
+  var supMenu=document.getElementById('delaySupplierMenu');
+  function closeSupMenu(){
+    if(supMenu) supMenu.hidden=true;
+    if(ticketFilterBtn) ticketFilterBtn.setAttribute('aria-expanded','false');
+  }
+  function buildSupplierMenu(){
+    if(!supMenu) return;
+    var d=(typeof I18N!=="undefined"&&(I18N[curLang]||I18N.zh))||{};
+    var seen=[];
+    collectDelayed().forEach(function(it){ if(seen.indexOf(it.supplier)<0) seen.push(it.supplier); });
+    supMenu.innerHTML='';
+    function addOpt(val,label){
+      var isActive=(val===supplierFilter);
+      var b=document.createElement('button');
+      b.type='button';
+      b.className='delay-sup-opt'+(isActive?' active':'');
+      b.setAttribute('role','option');
+      b.setAttribute('aria-selected',isActive?'true':'false');
+      b.textContent=label;
+      b.addEventListener('click',function(){
+        supplierFilter=val;
+        closeSupMenu();
+        renderDelayedPanel();
+        if(ticketFilterBtn) ticketFilterBtn.focus();
+      });
+      supMenu.appendChild(b);
+    }
+    addOpt(null,d.delayedAll||'全部');
+    seen.forEach(function(s){ addOpt(s,s); });
+    if(ticketFilterBtn){
+      ticketFilterBtn.classList.toggle('filtered',!!supplierFilter);
+      if(d.delayedSupplierPick) ticketFilterBtn.setAttribute('aria-label',(d.delayedTicket||'票号')+' · '+d.delayedSupplierPick);
+    }
+  }
+  function openSupMenu(){
+    if(!supMenu||!ticketFilterBtn) return;
+    buildSupplierMenu();
+    supMenu.hidden=false;
+    ticketFilterBtn.setAttribute('aria-expanded','true');
+    var r=ticketFilterBtn.getBoundingClientRect();
+    supMenu.style.top=(r.bottom+4)+'px';
+    var w=supMenu.offsetWidth||160;
+    supMenu.style.left=Math.max(8,Math.min(r.left,window.innerWidth-w-8))+'px';
+  }
+  if(ticketFilterBtn) ticketFilterBtn.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(supMenu&&!supMenu.hidden) closeSupMenu(); else openSupMenu();
+  });
+  document.addEventListener('click',function(e){
+    if(supMenu&&!supMenu.hidden&&!supMenu.contains(e.target)&&!(ticketFilterBtn&&ticketFilterBtn.contains(e.target))) closeSupMenu();
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeSupMenu(); });
+  window.addEventListener('resize',closeSupMenu);
+  window.addEventListener('scroll',closeSupMenu,true);
+  var delayTableWrap=tbody?tbody.closest('.table-wrap'):null;
+  if(delayTableWrap) delayTableWrap.addEventListener('scroll',closeSupMenu);
   var TEXT_KEYS={ticket:1,bl:1,box:1,po:1,carrier:1};
   function sortDelayedList(list){
     list.sort(function(a,b){
@@ -837,6 +919,7 @@ document.querySelectorAll('[data-mov2]').forEach(function(b){
       var link=card.querySelector('.carrier-link');
       var bl=link?(link.getAttribute('data-bl')||link.textContent.trim()):'';
       var carrier=card.getAttribute('data-carrier')||'';
+      var supplier=card.getAttribute('data-supplier')||ticket.split('-')[0]||'';
       card.querySelectorAll('.box-toggle').forEach(function(btn){
         var box=btn.getAttribute('data-mov');
         var tr=btn.closest('tr'); if(!tr) return;
@@ -853,7 +936,7 @@ document.querySelectorAll('[data-mov2]').forEach(function(b){
           var ms=Date.UTC(parseInt(p[0],10),parseInt(p[1],10)-1,parseInt(p[2],10))-delay*86400000;
           eta=new Date(ms).toISOString().slice(0,10);
         }
-        list.push({ticket:ticket,bl:bl,box:box,po:po,carrier:carrier,deadline:deadline,eta:eta,delay:delay});
+        list.push({ticket:ticket,bl:bl,box:box,po:po,carrier:carrier,supplier:supplier,deadline:deadline,eta:eta,delay:delay});
       });
     });
     list.sort(function(a,b){
@@ -894,10 +977,16 @@ document.querySelectorAll('[data-mov2]').forEach(function(b){
   }
   function renderDelayedPanel(){
     var d=(typeof I18N!=="undefined"&&(I18N[curLang]||I18N.zh))||{days:"天"};
-    var list=sortDelayedList(collectDelayed());
+    var allList=sortDelayedList(collectDelayed());
     updateSortIndicators();
-    if(countEl) countEl.textContent=list.length;
+    if(countEl) countEl.textContent=allList.length;
+    var list=supplierFilter?allList.filter(function(it){ return it.supplier===supplierFilter; }):allList;
     if(panelCount) panelCount.textContent=list.length?'('+list.length+')':'';
+    if(filterChip){
+      filterChip.hidden=!supplierFilter;
+      if(supplierFilter&&filterLabel) filterLabel.textContent=(d.delayedOnly||'仅 {s}').replace('{s}',supplierFilter);
+    }
+    buildSupplierMenu();
     tbody.innerHTML='';
     list.forEach(function(item){
       var tr=document.createElement('tr');
